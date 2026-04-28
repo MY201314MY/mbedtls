@@ -4583,7 +4583,7 @@ int mbedtls_ssl_handshake_step(mbedtls_ssl_context *ssl)
 
 #if defined(MBEDTLS_SSL_CLI_C)
     if (ssl->conf->endpoint == MBEDTLS_SSL_IS_CLIENT) {
-        MBEDTLS_SSL_DEBUG_MSG(2, ("client state: %s",
+        MBEDTLS_SSL_DEBUG_MSG(0, ("client state: %s",
                                   mbedtls_ssl_states_str((mbedtls_ssl_states) ssl->state)));
 
         switch (ssl->state) {

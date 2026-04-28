@@ -350,6 +350,9 @@ static int ssl_write_client_hello_cipher_suites(
     cipher_suites = p;
     for (size_t i = 0; ciphersuite_list[i] != 0; i++) {
         int cipher_suite = ciphersuite_list[i];
+        /*
+            if(cipher_suite == 0x003d || cipher_suite == 0x003d || cipher_suite == 0x0035 || cipher_suite == 0x009c || cipher_suite == 0x003c || cipher_suite == 0x002f) continue;
+        */
         const mbedtls_ssl_ciphersuite_t *ciphersuite_info;
 
         ciphersuite_info = mbedtls_ssl_ciphersuite_from_id(cipher_suite);

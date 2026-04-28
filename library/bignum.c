@@ -1734,7 +1734,7 @@ cleanup:
     return ret;
 }
 
-int mbedtls_mpi_exp_mod(mbedtls_mpi *X, const mbedtls_mpi *A,
+__attribute__((weak)) int mbedtls_mpi_exp_mod(mbedtls_mpi *X, const mbedtls_mpi *A,
                         const mbedtls_mpi *E, const mbedtls_mpi *N,
                         mbedtls_mpi *prec_RR)
 {
@@ -2057,7 +2057,7 @@ int mbedtls_mpi_inv_mod(mbedtls_mpi *X, const mbedtls_mpi *A, const mbedtls_mpi 
     return MBEDTLS_ERR_MPI_NOT_ACCEPTABLE;
 }
 
-#if defined(MBEDTLS_GENPRIME)
+#if 1
 
 /* Gaps between primes, starting at 3. https://oeis.org/A001223 */
 static const unsigned char small_prime_gaps[] = {
