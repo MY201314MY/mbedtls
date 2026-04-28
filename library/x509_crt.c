@@ -2560,6 +2560,11 @@ static int x509_crt_verify_chain(
         cur->crt = child;
         cur->flags = 0;
         ver_chain->len++;
+        char subject_buf[256] = {0};
+        char issuer_buf[256] = {0};
+        mbedtls_x509_dn_gets(subject_buf, sizeof(subject_buf), &child->subject);
+        mbedtls_x509_dn_gets(issuer_buf, sizeof(issuer_buf), &child->issuer);
+        printf("[DEBUG] ver_chain add cert: len=%d, subject='%s', issuer='%s'\r\n", ver_chain->len, subject_buf, issuer_buf);
         flags = &cur->flags;
 
 #if defined(MBEDTLS_HAVE_TIME_DATE)
@@ -2575,6 +2580,7 @@ static int x509_crt_verify_chain(
 
         /* Stop here for trusted roots (but not for trusted EE certs) */
         if (child_is_trusted) {
+            printf("[DEBUG] ver_chain trusted root: len=%d, subject='%s'\r\n", ver_chain->len, subject_buf);
             return 0;
         }
 
@@ -2590,6 +2596,7 @@ static int x509_crt_verify_chain(
         /* Special case: EE certs that are locally trusted */
         if (ver_chain->len == 1 &&
             x509_crt_check_ee_locally_trusted(child, trust_ca) == 0) {
+            printf("[DEBUG] ver_chain locally trusted EE: len=%d, subject='%s'\r\n", ver_chain->len, subject_buf);
             return 0;
         }
 
@@ -2640,8 +2647,13 @@ find_parent:
 
         /* No parent? We're done here */
         if (parent == NULL) {
+            printf("[DEBUG] ver_chain parent NULL: len=%d, subject='%s', issuer='%s'\r\n", ver_chain->len, subject_buf, issuer_buf);
             *flags |= MBEDTLS_X509_BADCERT_NOT_TRUSTED;
             return 0;
+        } else {
+            char parent_subject_buf[256] = {0};
+            mbedtls_x509_dn_gets(parent_subject_buf, sizeof(parent_subject_buf), &parent->subject);
+            printf("[DEBUG] ver_chain found parent: child_subject='%s', parent_subject='%s'\r\n", subject_buf, parent_subject_buf);
         }
 
         /* Count intermediate self-issued (not necessarily self-signed) certs.
@@ -2656,7 +2668,7 @@ find_parent:
          * and if parent is trusted it's not an intermediate CA */
         if (!parent_is_trusted &&
             ver_chain->len > MBEDTLS_X509_MAX_INTERMEDIATE_CA) {
-            /* return immediately to avoid overflow the chain array */
+            printf("[DEBUG] ver_chain max_pathlen overflow: len=%d\r\n", ver_chain->len);
             return MBEDTLS_ERR_X509_FATAL_ERROR;
         }
 
