@@ -1077,7 +1077,7 @@ int mbedtls_pk_verify_restartable(mbedtls_pk_context *ctx,
     if (ctx->pk_info->verify_func == NULL) {
         return MBEDTLS_ERR_PK_TYPE_MISMATCH;
     }
-
+    printf("L : %d\r\n", __LINE__);
     return ctx->pk_info->verify_func(ctx, md_alg, hash, hash_len,
                                      sig, sig_len);
 }

@@ -734,7 +734,7 @@ int mbedtls_ecdsa_read_signature_restartable(mbedtls_ecdsa_context *ctx,
     }
 #if defined(MBEDTLS_ECDSA_VERIFY_ALT)
     (void) rs_ctx;
-
+    printf("L : %d\r\n", __LINE__);
     if ((ret = mbedtls_ecdsa_verify(&ctx->grp, hash, hlen,
                                     &ctx->Q, &r, &s)) != 0) {
         goto cleanup;
